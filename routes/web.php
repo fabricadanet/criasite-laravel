@@ -6,14 +6,15 @@ use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
+use App\Livewire\ProjectsList;
+use App\Livewire\TemplatesGallery;
+use App\Livewire\EditorProject;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
@@ -32,4 +33,10 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', ProjectsList::class)->name('dashboard');
+    Route::get('/templates', TemplatesGallery::class)->name('templates');
+    Route::get('/editor/{project}', EditorProject::class)->name('editor.show');
 });

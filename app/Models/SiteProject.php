@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class SiteProject extends Model
+{
+    /** @use HasFactory<\Database\Factories\SiteProjectFactory> */
+    use HasFactory;
+
+        protected $fillable = [
+        'user_id', 'template_id', 'name', 'slug',
+        'html', 'css', 'assets', 'status', 'published_url'
+    ];
+
+    protected $casts = [
+        'assets' => 'array',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function template(): BelongsTo
+    {
+        return $this->belongsTo(Template::class);
+    }
+}
